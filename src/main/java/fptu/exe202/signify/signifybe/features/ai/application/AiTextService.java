@@ -6,8 +6,7 @@ import fptu.exe202.signify.signifybe.features.call.application.VideoCallService;
 import fptu.exe202.signify.signifybe.features.call.domain.VideoCall;
 import fptu.exe202.signify.signifybe.features.call.domain.VideoCallStatus;
 import fptu.exe202.signify.signifybe.features.call.domain.exception.VideoCallException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.event.TransactionPhase;
@@ -18,9 +17,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** In-memory spelling buffer, isolated by call ID and mutated only by the authenticated signer. */
+@Slf4j
 @Service
 public class AiTextService {
-    private static final Logger log = LoggerFactory.getLogger(AiTextService.class);
     private final ConcurrentHashMap<Long, String> textByCall = new ConcurrentHashMap<>();
     private final VideoCallService calls;
     private final SimpMessagingTemplate messaging;
